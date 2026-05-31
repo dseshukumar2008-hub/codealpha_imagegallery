@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PixelVault — A premium image gallery showcasing stunning photography across Nature, Animals, Travel, Technology, and Architecture categories." />
+  <meta name="keywords" content="image gallery, photography, nature, travel, animals, technology, architecture" />
+  <meta name="author" content="PixelVault" />
+  <meta property="og:title" content="PixelVault — Premium Image Gallery" />
+  <meta property="og:description" content="Explore stunning photography collections across multiple categories." />
+  <meta property="og:type" content="website" />
+  <title>PixelVault — Premium Image Gallery</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       PRELOADER
+  ============================================================ -->
+  <div id="preloader" role="status" aria-label="Loading PixelVault">
+    <div class="preloader-inner">
+      <div class="preloader-logo">
+        <span class="logo-icon" aria-hidden="true">⬡</span>
+        <span class="logo-text">PixelVault</span>
+      </div>
+      <div class="preloader-bar-track" aria-hidden="true">
+        <div class="preloader-bar" id="preloaderBar"></div>
+      </div>
+      <p class="preloader-hint">Curating your visual experience…</p>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <header class="navbar" id="navbar" role="banner">
+    <div class="navbar-container">
+
+      <!-- Brand -->
+      <a href="#hero" class="navbar-brand" aria-label="PixelVault Home">
+        <span class="brand-icon" aria-hidden="true">⬡</span>
+        <span class="brand-name">PixelVault</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="navbar-links" role="navigation" aria-label="Main navigation">
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#collections" class="nav-link">Collections</a>
+        <a href="#stats" class="nav-link">Stats</a>
+        <a href="#recent" class="nav-link">Recent</a>
+      </nav>
+
+      <!-- Controls -->
+      <div class="navbar-controls">
+        <!-- Search Toggle -->
+        <button class="nav-btn" id="searchToggleBtn" aria-label="Toggle search" aria-expanded="false" aria-controls="searchBar">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button class="nav-btn theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <!-- Hamburger Menu -->
+        <button class="hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-bar-container" id="searchBar" role="search" aria-hidden="true">
+      <div class="search-inner">
+        <label for="searchInput" class="sr-only">Search images</label>
+        <svg class="search-icon-inline" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="searchInput" class="search-input" placeholder="Search photos by title or category…" autocomplete="off" />
+        <kbd class="search-kbd" aria-hidden="true">ESC</kbd>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <nav class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile navigation" aria-hidden="true">
+      <a href="#gallery" class="mobile-nav-link">Gallery</a>
+      <a href="#collections" class="mobile-nav-link">Collections</a>
+      <a href="#stats" class="mobile-nav-link">Stats</a>
+      <a href="#recent" class="mobile-nav-link">Recent</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ============================================================
+         HERO SECTION
+    ============================================================ -->
+    <section class="hero" id="hero" aria-labelledby="heroTitle">
+      <!-- Animated background particles -->
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-blob blob-1"></div>
+        <div class="hero-blob blob-2"></div>
+        <div class="hero-blob blob-3"></div>
+        <div class="hero-grid"></div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-badge animate-fade-up" aria-label="New collection available">
+          <span class="badge-dot" aria-hidden="true"></span>
+          New Collection Available
+        </div>
+
+        <h1 class="hero-title animate-fade-up delay-1" id="heroTitle">
+          Discover the World<br/>
+          <span class="hero-title-gradient">Through Every Lens</span>
+        </h1>
+
+        <p class="hero-subtitle animate-fade-up delay-2">
+          A curated collection of stunning photography spanning nature, wildlife,
+          travel, technology, and architecture. Every pixel tells a story.
+        </p>
+
+        <div class="hero-actions animate-fade-up delay-3">
+          <a href="#gallery" class="btn btn-primary" id="exploreGalleryBtn">
+            Explore Gallery
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#collections" class="btn btn-ghost" id="viewCollectionsBtn">View Collections</a>
+        </div>
+
+        <div class="hero-stats animate-fade-up delay-4" aria-label="Gallery statistics">
+          <div class="hero-stat">
+            <span class="hero-stat-value">17+</span>
+            <span class="hero-stat-label">Photos</span>
+          </div>
+          <div class="hero-stat-divider" aria-hidden="true"></div>
+          <div class="hero-stat">
+            <span class="hero-stat-value">5</span>
+            <span class="hero-stat-label">Categories</span>
+          </div>
+          <div class="hero-stat-divider" aria-hidden="true"></div>
+          <div class="hero-stat">
+            <span class="hero-stat-value">4K</span>
+            <span class="hero-stat-label">Resolution</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <a href="#gallery" class="scroll-indicator animate-fade-up delay-5" aria-label="Scroll to gallery">
+        <div class="scroll-mouse" aria-hidden="true">
+          <div class="scroll-wheel"></div>
+        </div>
+        <span>Scroll</span>
+      </a>
+    </section>
+
+    <!-- ============================================================
+         FEATURED COLLECTIONS
+    ============================================================ -->
+    <section class="section collections-section" id="collections" aria-labelledby="collectionsTitle">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Curated For You</span>
+          <h2 class="section-title" id="collectionsTitle">Featured Collections</h2>
+          <p class="section-subtitle">Hand-picked visual stories from around the globe and beyond.</p>
+        </div>
+
+        <div class="collections-grid" role="list" aria-label="Featured collections">
+
+          <article class="collection-card collection-card--large" role="listitem" aria-label="Nature collection">
+            <div class="collection-card-img-wrap">
+              <img src="images/nature/aurora-borealis.png" alt="Aurora Borealis over frozen lake in Iceland" class="collection-card-img" loading="lazy" />
+            </div>
+            <div class="collection-card-overlay">
+              <span class="collection-tag">Nature</span>
+              <h3 class="collection-card-title">Wild Landscapes</h3>
+              <p class="collection-card-count">4 Photos</p>
+              <button class="collection-btn" data-filter="nature" aria-label="View Nature collection">Explore</button>
+            </div>
+          </article>
+
+          <article class="collection-card" role="listitem" aria-label="Animals collection">
+            <div class="collection-card-img-wrap">
+              <img src="images/animals/bengal-tiger.png" alt="Bengal tiger in jungle" class="collection-card-img" loading="lazy" />
+            </div>
+            <div class="collection-card-overlay">
+              <span class="collection-tag">Animals</span>
+              <h3 class="collection-card-title">Wildlife</h3>
+              <p class="collection-card-count">4 Photos</p>
+              <button class="collection-btn" data-filter="animals" aria-label="View Animals collection">Explore</button>
+            </div>
+          </article>
+
+          <article class="collection-card" role="listitem" aria-label="Travel collection">
+            <div class="collection-card-img-wrap">
+              <img src="images/travel/santorini.png" alt="Santorini Greece at sunset" class="collection-card-img" loading="lazy" />
+            </div>
+            <div class="collection-card-overlay">
+              <span class="collection-tag">Travel</span>
+              <h3 class="collection-card-title">World Wonders</h3>
+              <p class="collection-card-count">3 Photos</p>
+              <button class="collection-btn" data-filter="travel" aria-label="View Travel collection">Explore</button>
+            </div>
+          </article>
+
+          <article class="collection-card" role="listitem" aria-label="Technology collection">
+            <div class="collection-card-img-wrap">
+              <img src="images/technology/data-center.png" alt="Futuristic data center with blue LED lights" class="collection-card-img" loading="lazy" />
+            </div>
+            <div class="collection-card-overlay">
+              <span class="collection-tag">Technology</span>
+              <h3 class="collection-card-title">Digital Frontier</h3>
+              <p class="collection-card-count">3 Photos</p>
+              <button class="collection-btn" data-filter="technology" aria-label="View Technology collection">Explore</button>
+            </div>
+          </article>
+
+          <article class="collection-card" role="listitem" aria-label="Architecture collection">
+            <div class="collection-card-img-wrap">
+              <img src="images/architecture/glass-skyscraper.png" alt="Modern glass skyscraper" class="collection-card-img" loading="lazy" />
+            </div>
+            <div class="collection-card-overlay">
+              <span class="collection-tag">Architecture</span>
+              <h3 class="collection-card-title">Built Wonders</h3>
+              <p class="collection-card-count">3 Photos</p>
+              <button class="collection-btn" data-filter="architecture" aria-label="View Architecture collection">Explore</button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MAIN GALLERY
+    ============================================================ -->
+    <section class="section gallery-section" id="gallery" aria-labelledby="galleryTitle">
+      <div class="container">
+
+        <div class="section-header">
+          <span class="section-eyebrow">All Photos</span>
+          <h2 class="section-title" id="galleryTitle">The Gallery</h2>
+          <p class="section-subtitle">Filter, search, and explore our complete visual collection.</p>
+        </div>
+
+        <!-- Gallery Controls -->
+        <div class="gallery-controls" role="toolbar" aria-label="Gallery filters and controls">
+          <!-- Category Filters -->
+          <div class="filter-bar" role="group" aria-label="Filter by category">
+            <button class="filter-btn active" data-filter="all" id="filterAll" aria-pressed="true">
+              <span class="filter-icon" aria-hidden="true">✦</span> All
+            </button>
+            <button class="filter-btn" data-filter="nature" id="filterNature" aria-pressed="false">
+              <span class="filter-icon" aria-hidden="true">🌿</span> Nature
+            </button>
+            <button class="filter-btn" data-filter="animals" id="filterAnimals" aria-pressed="false">
+              <span class="filter-icon" aria-hidden="true">🦁</span> Animals
+            </button>
+            <button class="filter-btn" data-filter="travel" id="filterTravel" aria-pressed="false">
+              <span class="filter-icon" aria-hidden="true">✈️</span> Travel
+            </button>
+            <button class="filter-btn" data-filter="technology" id="filterTechnology" aria-pressed="false">
+              <span class="filter-icon" aria-hidden="true">💻</span> Technology
+            </button>
+            <button class="filter-btn" data-filter="architecture" id="filterArchitecture" aria-pressed="false">
+              <span class="filter-icon" aria-hidden="true">🏛️</span> Architecture
+            </button>
+          </div>
+
+          <!-- Right Controls: count -->
+          <div class="gallery-ctrl-right">
+            <div class="gallery-meta" aria-live="polite" aria-atomic="true">
+              <span id="galleryCount">17 photos</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── GRID MODE ─────────────────────────────────────────── -->
+        <div class="gallery-grid" id="galleryGrid" role="list" aria-label="Image gallery">
+          <!-- Cards injected by JavaScript -->
+        </div>
+
+        <!-- ── EMPTY STATE ────────────────────────────────────────── -->
+        <div class="gallery-empty" id="galleryEmpty" role="status" aria-live="polite" hidden>
+          <div class="empty-icon" aria-hidden="true">🔍</div>
+          <h3 class="empty-title">No photos found</h3>
+          <p class="empty-text">Try a different search term or category filter.</p>
+          <button class="btn btn-primary" id="resetGalleryBtn">Reset Gallery</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         STATS SECTION
+    ============================================================ -->
+    <section class="section stats-section" id="stats" aria-labelledby="statsTitle">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">By The Numbers</span>
+          <h2 class="section-title" id="statsTitle">Gallery at a Glance</h2>
+        </div>
+        <div class="stats-grid" role="list" aria-label="Gallery statistics">
+
+          <article class="stat-card" role="listitem">
+            <div class="stat-icon" aria-hidden="true">📸</div>
+            <div class="stat-value" data-target="17" aria-label="17 Total Photos">0</div>
+            <div class="stat-label">Total Photos</div>
+            <div class="stat-bar" aria-hidden="true"><div class="stat-bar-fill" style="--bar-width:85%"></div></div>
+          </article>
+
+          <article class="stat-card" role="listitem">
+            <div class="stat-icon" aria-hidden="true">🏷️</div>
+            <div class="stat-value" data-target="5" aria-label="5 Categories">0</div>
+            <div class="stat-label">Categories</div>
+            <div class="stat-bar" aria-hidden="true"><div class="stat-bar-fill" style="--bar-width:50%"></div></div>
+          </article>
+
+          <article class="stat-card" role="listitem">
+            <div class="stat-icon" aria-hidden="true">❤️</div>
+            <div class="stat-value" data-target="248" aria-label="248 Total Likes">0</div>
+            <div class="stat-label">Total Likes</div>
+            <div class="stat-bar" aria-hidden="true"><div class="stat-bar-fill" style="--bar-width:70%"></div></div>
+          </article>
+
+          <article class="stat-card" role="listitem">
+            <div class="stat-icon" aria-hidden="true">⬇️</div>
+            <div class="stat-value" data-target="1024" aria-label="1024 Downloads">0</div>
+            <div class="stat-label">Downloads</div>
+            <div class="stat-bar" aria-hidden="true"><div class="stat-bar-fill" style="--bar-width:95%"></div></div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         RECENT UPLOADS SECTION
+    ============================================================ -->
+    <section class="section recent-section" id="recent" aria-labelledby="recentTitle">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Just Added</span>
+          <h2 class="section-title" id="recentTitle">Recent Uploads</h2>
+          <p class="section-subtitle">The latest additions to the PixelVault collection.</p>
+        </div>
+        <div class="recent-grid" id="recentGrid" role="list" aria-label="Recently uploaded images">
+          <!-- Injected by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       LIGHTBOX
+  ============================================================ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true">
+    <!-- Backdrop -->
+    <div class="lightbox-backdrop" id="lightboxBackdrop" aria-hidden="true"></div>
+
+    <!-- Lightbox Container -->
+    <div class="lightbox-container" id="lightboxContainer">
+
+      <!-- Top Bar -->
+      <div class="lightbox-top-bar">
+        <div class="lightbox-counter" id="lightboxCounter" aria-live="polite">1 / 17</div>
+
+        <div class="lightbox-top-actions">
+          <!-- Slideshow -->
+          <button class="lb-btn" id="slideshowBtn" aria-label="Start slideshow" title="Slideshow">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </button>
+          <!-- Favorite -->
+          <button class="lb-btn lb-favorite" id="lbFavoriteBtn" aria-label="Add to favorites" title="Favorite">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <!-- Download -->
+          <button class="lb-btn" id="lbDownloadBtn" aria-label="Download image" title="Download">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </button>
+          <!-- Close -->
+          <button class="lb-btn lb-close" id="lightboxClose" aria-label="Close lightbox">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Image Area -->
+      <div class="lightbox-image-area" id="lightboxImageArea">
+        <!-- Prev -->
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous image">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+
+        <!-- Main Image -->
+        <div class="lightbox-img-wrap" id="lightboxImgWrap">
+          <img src="" alt="" id="lightboxImg" class="lightbox-img" />
+        </div>
+
+        <!-- Next -->
+        <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next image">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+
+      <!-- Info Panel -->
+      <div class="lightbox-info-panel">
+        <div class="lightbox-info-text">
+          <h3 class="lightbox-img-title" id="lightboxImgTitle">Image Title</h3>
+          <span class="lightbox-img-category" id="lightboxImgCategory">Category</span>
+        </div>
+        <div class="lightbox-info-meta">
+          <span class="lightbox-keyboard-hint" aria-label="Keyboard shortcuts: arrow keys to navigate, escape to close">
+            <kbd>←</kbd><kbd>→</kbd> Navigate &nbsp;·&nbsp; <kbd>Esc</kbd> Close &nbsp;·&nbsp; <kbd>Space</kbd> Slideshow
+          </span>
+        </div>
+      </div>
+
+      <!-- Slideshow progress bar -->
+      <div class="slideshow-progress" id="slideshowProgress" aria-hidden="true">
+        <div class="slideshow-progress-bar" id="slideshowProgressBar"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand -->
+        <div class="footer-brand">
+          <a href="#hero" class="footer-logo" aria-label="PixelVault Home">
+            <span class="brand-icon" aria-hidden="true">⬡</span>
+            <span class="brand-name">PixelVault</span>
+          </a>
+          <p class="footer-tagline">Where every pixel tells a story. Explore the world through the art of photography.</p>
+          <!-- Social Links -->
+          <div class="social-links" role="list" aria-label="Social media links">
+            <a href="#" class="social-link" role="listitem" aria-label="Instagram" title="Instagram">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" class="social-link" role="listitem" aria-label="Twitter / X" title="Twitter">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+            </a>
+            <a href="#" class="social-link" role="listitem" aria-label="GitHub" title="GitHub">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            </a>
+            <a href="#" class="social-link" role="listitem" aria-label="Pinterest" title="Pinterest">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M8 12c0-2.21 1.79-4 4-4s4 1.79 4 4a6 6 0 0 1-6 6c-.89 0-1.73-.2-2.48-.55L9 20"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <nav class="footer-links-col" aria-labelledby="footerNavTitle">
+          <h4 class="footer-col-title" id="footerNavTitle">Explore</h4>
+          <ul class="footer-links" role="list">
+            <li><a href="#gallery" class="footer-link">Gallery</a></li>
+            <li><a href="#collections" class="footer-link">Collections</a></li>
+            <li><a href="#stats" class="footer-link">Statistics</a></li>
+            <li><a href="#recent" class="footer-link">Recent Uploads</a></li>
+          </ul>
+        </nav>
+
+        <!-- Categories -->
+        <nav class="footer-links-col" aria-labelledby="footerCatTitle">
+          <h4 class="footer-col-title" id="footerCatTitle">Categories</h4>
+          <ul class="footer-links" role="list">
+            <li><button class="footer-link footer-cat-link" data-filter="nature">🌿 Nature</button></li>
+            <li><button class="footer-link footer-cat-link" data-filter="animals">🦁 Animals</button></li>
+            <li><button class="footer-link footer-cat-link" data-filter="travel">✈️ Travel</button></li>
+            <li><button class="footer-link footer-cat-link" data-filter="technology">💻 Technology</button></li>
+            <li><button class="footer-link footer-cat-link" data-filter="architecture">🏛️ Architecture</button></li>
+          </ul>
+        </nav>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 PixelVault. Crafted with ❤️ for visual storytelling.</p>
+        <p class="footer-copy">Built with HTML · CSS · Vanilla JavaScript</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
